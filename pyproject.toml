@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tracelens"
+version = "0.1.0"
+description = "Local-first digital forensics dashboard for file timeline and anomaly analysis."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "N0rd9" }]
+dependencies = [
+  "fastapi>=0.111",
+  "pydantic>=2.7",
+  "uvicorn[standard]>=0.30"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2",
+  "httpx>=0.27"
+]
+
+[project.scripts]
+tracelens-scan = "tracelens.cli:main"
+
+[tool.setuptools.package-data]
+tracelens = ["static/*.html", "static/*.css", "static/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

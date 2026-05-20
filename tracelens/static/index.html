@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TraceLens</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">Local forensic analysis</p>
+          <h1>TraceLens</h1>
+        </div>
+        <button id="exportReport" class="icon-button" type="button" title="Export report" disabled>Export JSON</button>
+      </section>
+
+      <section class="scan-panel">
+        <form id="scanForm" class="scan-form">
+          <label for="pathInput">Evidence folder</label>
+          <div class="input-row">
+            <input id="pathInput" name="path" type="text" placeholder="C:\path\to\evidence" autocomplete="off" required />
+            <button type="submit">Run Scan</button>
+          </div>
+          <label for="maxFiles">Max files</label>
+          <input id="maxFiles" name="maxFiles" type="number" min="1" max="50000" value="5000" />
+        </form>
+        <p id="status" class="status">Waiting for a folder path.</p>
+      </section>
+
+      <section class="metrics" aria-label="Scan summary">
+        <article>
+          <span>Files</span>
+          <strong id="metricFiles">0</strong>
+        </article>
+        <article>
+          <span>Suspicious</span>
+          <strong id="metricSuspicious">0</strong>
+        </article>
+        <article>
+          <span>Duplicates</span>
+          <strong id="metricDuplicates">0</strong>
+        </article>
+        <article>
+          <span>Highest Risk</span>
+          <strong id="metricRisk">0</strong>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Flagged Files</h2>
+            <input id="filterInput" type="search" placeholder="Filter files" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Risk</th>
+                  <th>File</th>
+                  <th>Findings</th>
+                  <th>Type</th>
+                  <th>Size</th>
+                </tr>
+              </thead>
+              <tbody id="filesTable">
+                <tr><td colspan="5" class="empty">No scan results yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="panel timeline-panel">
+          <div class="panel-header">
+            <h2>Timeline</h2>
+          </div>
+          <ol id="timeline" class="timeline">
+            <li class="empty">No timeline events yet.</li>
+          </ol>
+        </aside>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
